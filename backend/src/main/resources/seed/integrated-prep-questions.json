@@ -1,0 +1,652 @@
+[
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-self-introduction",
+    "difficulty": "intermediate",
+    "question": "KT DS Cloud/Infra Engineering 면접이라고 생각하고, 간단하게 자기소개 부탁드립니다.",
+    "expectedPoints": [
+      "KT DS Cloud/Infra Engineering 직무 지원자로 소개하고, 약 1년간 ESS 성능평가 시스템을 개발하며 시스템의 성능 문제를 분석하고 개선해 왔다고 말한다",
+      "애플리케이션뿐 아니라 인프라까지 역량을 넓히려고 개인 프로젝트로 Terraform을 활용해 AWS EKS 환경을 구축하고, 부하 테스트로 자원 산정, 오토스케일링, 장애 분석을 경험했다",
+      "10초간 10만 건의 진입 요청을 처리하기 위해 인프라의 병목을 분석하고 개선했다",
+      "KT DS에서 고객사의 시스템을 안정적으로 구축하고 운영하는 클라우드 엔지니어로 성장하고 싶다는 목표로 마무리한다"
+    ],
+    "commonMistakes": [
+      "개인 프로젝트의 EKS 경험을 회사 실무 경험처럼 말한다",
+      "10만 건을 예매 완료 건수처럼 말한다(10초간 대기열 진입 요청이다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 1번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-why-cloud-role",
+    "difficulty": "intermediate",
+    "question": "백엔드 개발 경험이 많은데 왜 클라우드 직무에 지원했습니까?",
+    "expectedPoints": [
+      "백엔드 개발을 하며 기능 구현만큼 시스템이 안정적으로 동작하는 것이 중요하다는 것을 느꼈다",
+      "대량 데이터 조회와 실시간 데이터 전송에서 생긴 성능 문제를 해결하며 서버 자원과 시스템 전체의 동작 방식에 관심을 갖게 됐다",
+      "개인 프로젝트로 클라우드 환경을 직접 구축하고 자원 산정, 부하 테스트, 장애 대응을 경험하며 시스템 전체의 성능과 안정성을 개선하는 일에 더 큰 흥미를 느껴 클라우드 엔지니어를 목표로 했다"
+    ],
+    "commonMistakes": [
+      "개발이 싫어서 바꾼다거나 백엔드 경험을 버린다는 식으로 답한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 3번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-cloud-vs-backend-role",
+    "difficulty": "intermediate",
+    "question": "클라우드 엔지니어와 백엔드 개발자의 역할 차이는 무엇이라고 생각합니까?",
+    "expectedPoints": [
+      "백엔드 개발자는 서비스의 비즈니스 로직과 데이터 처리 기능을 구현하고, 클라우드 엔지니어는 그 서비스가 안정적으로 실행될 인프라를 구축하고 운영한다",
+      "클라우드 엔지니어는 서버, 네트워크, 스토리지, 보안, 가용성, 비용을 종합적으로 고려해야 한다",
+      "백엔드 경험으로 애플리케이션 동작 원리를 이해하므로 장애 때 인프라와 애플리케이션 양쪽에서 원인을 분석할 수 있다는 강점과 연결한다"
+    ],
+    "commonMistakes": [
+      "클라우드 엔지니어를 서버를 늘리고 줄이는 역할로만 좁혀 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 5번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-why-ktds",
+    "difficulty": "intermediate",
+    "question": "다른 클라우드 기업이 아닌 KT DS에 지원한 이유는 무엇입니까?",
+    "expectedPoints": [
+      "KT그룹의 대규모 정보시스템 구축·운영 경험을 바탕으로 클라우드뿐 아니라 서버, 네트워크, DB 등 인프라 전반을 다룬다는 점이 매력적이었다",
+      "현재 회사에서 고객사 시스템을 개발하고 성능 문제를 해결해 왔지만 대규모 인프라 환경에서 시스템의 안정성을 검증할 기회는 부족했다",
+      "다양한 고객사의 인프라 구축과 운영을 경험하며 특정 클라우드 기술에 국한되지 않고 고객 요구사항에 맞는 인프라를 설계하는 엔지니어로 성장하고 싶다"
+    ],
+    "commonMistakes": [
+      "어느 클라우드 기업에나 해당하는 일반적인 이유만 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 6번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-growth-plan",
+    "difficulty": "intermediate",
+    "question": "입사 후 어떤 클라우드 엔지니어로 성장하고 싶습니까?",
+    "expectedPoints": [
+      "입사 초기에는 KT DS의 인프라 구축·운영 프로세스를 익히고 서버와 네트워크 등 실무 기본 역량을 쌓는다",
+      "이후 고객사의 서비스 특성과 트래픽을 고려해 적절한 자원을 산정하고, 장애 때 원인을 정확히 분석하는 엔지니어로 성장한다",
+      "장기적으로 인프라 자동화와 모니터링 경험을 바탕으로 시스템의 안정성과 운영 효율성을 함께 개선한다"
+    ],
+    "commonMistakes": [
+      "운영 프로세스를 익히기 전부터 구조 개편이나 자동화를 먼저 하겠다고 답한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 8번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-flowticket-architecture",
+    "difficulty": "intermediate",
+    "question": "FlowTicket의 전체 인프라 아키텍처를 설명해 주세요.",
+    "expectedPoints": [
+      "대규모 트래픽이 몰리는 선착순 예매 상황을 검증하려고 만든 개인 프로젝트이고, AWS EKS에서 Next.js 프론트엔드와 Spring Boot API 서버를 운영하며 ALB로 트래픽을 전달한다",
+      "Redis는 대기열 관리, PostgreSQL은 예매 데이터 저장, Kafka는 비동기 이벤트 처리에 썼다",
+      "인프라는 Terraform으로 관리하고 GitHub Actions와 Argo CD로 CI/CD를 구성했으며, Prometheus·Grafana로 모니터링하고 k6로 부하 테스트를 했다"
+    ],
+    "commonMistakes": [
+      "회사에서 운영한 서비스처럼 말한다(개인 프로젝트다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 9번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-request-flow-to-api",
+    "difficulty": "intermediate",
+    "question": "사용자의 요청이 들어와 API 서버에 도달하기까지의 과정을 설명해 주세요.",
+    "expectedPoints": [
+      "사용자가 도메인에 접근하면 DNS로 ALB 주소를 확인하고 HTTPS 요청을 보낸다",
+      "ALB가 요청 경로로 프론트엔드와 API 요청을 구분하고, API 요청은 Kubernetes Ingress 설정으로 구성된 대상 그룹을 통해 API Pod로 전달된다",
+      "API 서버는 필요하면 Redis나 PostgreSQL에 접근해 처리하고 결과를 반환한다",
+      "ALB 헬스체크와 Kubernetes Readiness Probe로 정상 처리할 수 있는 대상에만 트래픽이 가게 한다"
+    ],
+    "commonMistakes": [
+      "헬스체크나 Readiness Probe 없이 모든 Pod에 바로 트래픽이 간다고 설명한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 10번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-terraform-resources",
+    "difficulty": "intermediate",
+    "question": "Terraform으로 구체적으로 어떤 자원을 구축했습니까?",
+    "expectedPoints": [
+      "AWS EKS 클러스터, EC2 기반 노드 그룹, VPC와 서브넷 등 클라우드 인프라를 코드로 관리했다",
+      "부하 테스트 때 노드 그룹 용량을 바꿔야 해서 콘솔에서 수동으로 바꾸지 않고 Git으로 변경 이력을 관리했다",
+      "어떤 인프라 설정이 바뀌었는지 확인할 수 있었고 같은 환경을 재현하기도 쉬워졌다"
+    ],
+    "commonMistakes": [
+      "실제로 Terraform으로 관리하지 않은 자원까지 관리했다고 말한다(관리 자원은 실제 코드로 확인해 둔다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 12번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-console-vs-terraform",
+    "difficulty": "intermediate",
+    "question": "콘솔에서 직접 구축하는 것과 Terraform을 사용하는 것의 차이는 무엇입니까?",
+    "expectedPoints": [
+      "콘솔은 빠르게 자원을 만들거나 설정을 바꿀 수 있지만 여러 자원을 관리할 때 변경 이력을 추적하거나 같은 환경을 재현하기 어렵다",
+      "Terraform은 인프라 구성을 코드로 정의해 Git으로 버전 관리하고, terraform plan으로 적용 전에 생성·수정·삭제될 자원을 확인할 수 있다",
+      "여러 사람이 함께 인프라를 관리하는 환경에서 변경사항을 검토하고 일관성을 유지하는 데 유리하다"
+    ],
+    "commonMistakes": [
+      "콘솔 방식을 무조건 잘못된 방식으로 설명한다(빠르게 만들고 바꿀 수 있다는 장점도 있다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 13번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-infra-to-deploy-flow",
+    "difficulty": "intermediate",
+    "question": "인프라 변경부터 애플리케이션 배포까지 어떤 흐름으로 진행됩니까?",
+    "expectedPoints": [
+      "인프라와 애플리케이션의 변경 흐름을 구분해 관리했다",
+      "인프라는 Terraform 코드를 수정하고 변경 계획을 확인한 뒤 적용했다",
+      "애플리케이션은 GitHub Actions에서 빌드와 테스트를 하고 Docker 이미지를 ECR에 저장한 뒤, 배포 매니페스트에 이미지 정보를 반영하면 Argo CD가 Git의 상태와 Kubernetes 실제 상태를 비교해 동기화한다",
+      "CI와 CD의 역할을 나누고 Git을 기준으로 배포 상태를 관리했다"
+    ],
+    "commonMistakes": [
+      "GitHub Actions가 클러스터에 직접 배포한다고 설명한다(Argo CD가 Git 상태를 동기화한다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 14번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-ai-coding-usage",
+    "difficulty": "intermediate",
+    "question": "전체 프로젝트에서 AI 코딩 도구를 어느 정도 활용했습니까?",
+    "expectedPoints": [
+      "기술 조사부터 코드 구현, 장애 원인 분석까지 적극적으로 활용했다",
+      "AI가 제안한 기술이나 코드를 그대로 쓰지 않고 공식 문서와 관련 자료를 먼저 조사하게 한 뒤 프로젝트 요구사항에 맞는지 직접 판단했다",
+      "인프라 구성과 성능 개선은 AI가 제시한 해결책이 실제로 효과가 있는지 부하 테스트와 모니터링 지표로 검증했다",
+      "AI는 작업 속도를 높이는 도구였고 기술 선택과 결과에 대한 최종 판단은 직접 했다"
+    ],
+    "commonMistakes": [
+      "AI가 만든 결과를 검증 없이 그대로 적용했다고 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 15번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-ai-infra-code-verification",
+    "difficulty": "intermediate",
+    "question": "AI가 생성한 인프라 코드의 안전성과 정확성을 어떻게 검증했습니까?",
+    "expectedPoints": [
+      "AI가 제안한 설정이 실제로 지원되는 기능인지 공식 문서와 기술 버전을 기준으로 확인한다",
+      "Terraform은 validate로 문법과 구성의 유효성을 확인하고, plan으로 의도하지 않은 자원 삭제나 변경이 없는지 검토한다",
+      "적용한 뒤에는 Kubernetes 이벤트와 로그, Prometheus·Grafana 지표를 확인하고 부하 테스트를 한다",
+      "문법적으로 올바른 코드라고 운영에서도 안전한 것은 아니므로 실제 동작과 서비스 영향까지 확인해야 한다"
+    ],
+    "commonMistakes": [
+      "validate가 통과하면 안전하다고 판단한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 16번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-100k-requests-meaning",
+    "difficulty": "intermediate",
+    "question": "10만 건을 정상 처리했다는 것이 정확히 무엇을 의미합니까?",
+    "expectedPoints": [
+      "10만 건의 예매를 완료했다는 뜻이 아니다",
+      "선착순 예매가 시작될 때 10초 동안 발생하는 10만 건의 대기열 진입 요청을 처리했다는 뜻이다",
+      "단시간에 몰리는 대규모 트래픽을 인프라가 감당하는지 확인하는 것이 목적이었고, 이후 대기열과 예매 과정에서 정원 초과나 데이터 정합성 위반이 없는지도 검증했다"
+    ],
+    "commonMistakes": [
+      "10만 건을 예매 완료 건수나 초당 처리량처럼 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 41번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-load-test-environment",
+    "difficulty": "intermediate",
+    "question": "부하 테스트는 어떤 환경에서 진행했습니까?",
+    "expectedPoints": [
+      "AWS EKS 환경에서 실제 클라우드 인프라를 대상으로 진행했다",
+      "10초 동안 10만 건의 진입 요청을 만들려고 k6 부하 발생기를 3대로 분산 구성했다",
+      "API Pod와 노드 수를 조정하며 시험했고 Prometheus·Grafana로 CPU, 메모리, 스레드, DB 커넥션 지표를 확인했다",
+      "애플리케이션 처리 성능뿐 아니라 인프라의 자원 사용량과 확장 과정도 함께 검증했다"
+    ],
+    "commonMistakes": [
+      "로컬 환경이나 부하 발생기 한 대로 시험한 것처럼 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 43번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-latency-p95-error-rate",
+    "difficulty": "intermediate",
+    "question": "부하 테스트에서 평균 응답시간, p95, 에러율은 각각 얼마였습니까?",
+    "expectedPoints": [
+      "최종 10만 건 진입 테스트의 평균 응답시간, p95, HTTP 에러율을 실제 기록에 있는 수치로 답한다(노션에는 아직 수치가 정리되지 않았다)",
+      "평균만이 아니라 전체 요청의 95%가 어느 시간 안에 처리됐는지 보려고 p95를 함께 확인했다",
+      "부하 발생기가 목표한 요청을 실제로 발생시켰는지 확인하려고 Dropped Iterations도 검증했다"
+    ],
+    "commonMistakes": [
+      "기록에 없는 수치를 지어내 말한다",
+      "600RPS 테스트 결과와 최종 10만 건 테스트 결과를 혼동한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 46번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-ai-analyzer-flow",
+    "difficulty": "intermediate",
+    "question": "개발한 AI 장애 분석 도구의 전체 동작 과정을 설명해 주세요.",
+    "expectedPoints": [
+      "부하 테스트 중 장애가 나면 Grafana의 여러 지표와 로그를 직접 비교하느라 시간이 많이 걸려서 만들었다",
+      "Prometheus 지표와 k6 결과의 시간을 맞추고 규칙으로 이상이 생긴 구간을 추출했다",
+      "그 구간의 CPU 사용률, Tomcat 스레드, HikariCP 커넥션 대기, Redis 응답 지연을 JSON으로 구성해 Claude Messages API에 보내고, 원인 후보·판단 근거·반대 지표·추가 확인 항목을 반환하게 했다",
+      "최종 원인은 엔지니어가 원본 데이터를 확인해 판단하고, AI에는 장애 대응 권한을 주지 않았다"
+    ],
+    "commonMistakes": [
+      "AI가 장애를 자동으로 조치하거나 최종 원인을 확정한다고 설명한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 51번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-prometheus-metrics",
+    "difficulty": "intermediate",
+    "question": "Prometheus에서 어떤 지표들을 수집했습니까?",
+    "expectedPoints": [
+      "인프라 자원, 애플리케이션, 데이터베이스, Redis 관련 지표를 수집했다",
+      "인프라는 CPU와 메모리, 애플리케이션은 HTTP 응답시간과 Tomcat 스레드 사용량을 확인했다",
+      "DB는 HikariCP의 활성 커넥션과 대기 중인 요청, Redis는 응답 지연을 확인했다",
+      "CPU 사용률이 낮아도 DB 커넥션 부족이나 외부 시스템 지연으로 응답시간이 늘 수 있어 여러 지표를 함께 분석했다"
+    ],
+    "commonMistakes": [
+      "CPU 사용률 하나로 장애 여부를 판단한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 54번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-rule-vs-ai-analysis",
+    "difficulty": "intermediate",
+    "question": "규칙 기반 분석과 AI 기반 분석의 차이는 무엇입니까?",
+    "expectedPoints": [
+      "규칙 기반은 미리 정한 임계값이나 조건으로 원인을 판단해 기준이 명확하고 결과를 예측하기 쉽지만, 정의하지 않은 상황에는 대응하기 어렵다",
+      "AI 기반은 여러 지표의 관계를 종합해 원인 후보와 근거를 제시할 수 있지만 잘못 판단할 가능성이 있다",
+      "그래서 규칙으로 이상 구간을 찾고 AI로 원인 후보를 분석한 뒤 사람이 최종 검증하는 방식을 택했다"
+    ],
+    "commonMistakes": [
+      "AI가 규칙 기반 분석을 완전히 대체한다고 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 56번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-investigation-time-measurement",
+    "difficulty": "intermediate",
+    "question": "AI 장애 분석 도구로 초기 조사 시간이 8분에서 3분으로 줄었다는 것은 어떻게 측정했습니까?",
+    "expectedPoints": [
+      "장애가 났을 때 원인 후보를 확인하고 관련 지표를 검토하는 초기 조사 시간을 비교했다",
+      "기존에는 Grafana와 테스트 결과를 직접 보며 원인을 좁혔고, 도구를 적용한 뒤에는 관련 지표와 원인 후보를 함께 확인할 수 있었다",
+      "AI가 답을 만드는 시간만이 아니라 근거를 확인하는 시간까지 포함했고, 초기 조사 시간 중앙값이 8분에서 3분으로 줄었다(전체 장애 시험 18회, 원인 식별 12건에서 15건)",
+      "개인 프로젝트에서 제한된 장애 유형으로 한 시험이라 실제 운영 환경에서도 같은 성과가 나온다고 단정할 수 없다"
+    ],
+    "commonMistakes": [
+      "AI 응답 시간만 잰 것처럼 말하거나 중앙값을 평균으로 말한다",
+      "운영 환경에서도 같은 효과가 난다고 단정한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 60번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-ess-system-overview",
+    "difficulty": "intermediate",
+    "question": "ESS 성능평가 시스템은 어떤 시스템입니까?",
+    "expectedPoints": [
+      "ESS는 전기에너지를 저장했다가 필요한 시점에 쓰는 에너지저장장치다",
+      "ESS 성능평가 시스템은 장비가 정해진 성능과 안전 기준을 충족하는지 시험하고 평가하는 시스템이다",
+      "시험 중 수집되는 전압, 전류, 전력 데이터를 실시간으로 모니터링하고, 시험이 끝나면 분석해 평가 결과와 보고서를 제공한다",
+      "실시간 모니터링, 시험 결과 분석, 안전평가, 보고서 기능을 담당했고 프로젝트 후반에는 고객사와 요구사항을 직접 협의하고 감리 대응까지 했다"
+    ],
+    "commonMistakes": [
+      "맡은 기능과 역할을 구분하지 않고 시스템 전체를 혼자 만든 것처럼 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 65번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-ess-query-3s-to-223ms",
+    "difficulty": "intermediate",
+    "question": "ESS 데이터 조회 속도를 3.26초에서 223ms로 개선한 과정을 설명해 주세요.",
+    "expectedPoints": [
+      "시험 중 수집되는 대량 데이터를 조회하고 분석하는 과정에서 응답 지연이 생겼다",
+      "데이터 조회 과정과 애플리케이션의 처리 구조를 분석해 병목을 찾았다",
+      "불필요한 데이터 처리와 조회 비용을 줄이도록 구조를 개선해 응답시간을 3.26초에서 223ms로 줄였다",
+      "서버 자원을 늘리기보다 병목이 생기는 구간을 정확히 파악하는 것이 먼저라는 점을 배웠다"
+    ],
+    "commonMistakes": [
+      "개선 대상과 방법을 구체적으로 말하지 못하거나 다른 성능 개선 사례와 섞어 말한다(노션에 실제 기록 확인 필요로 표시돼 있다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 67번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-jfr-usage",
+    "difficulty": "intermediate",
+    "question": "JFR이 무엇이고 어떤 상황에서 사용했습니까?",
+    "expectedPoints": [
+      "JFR(Java Flight Recorder)은 JVM의 CPU 사용, 메모리 할당, GC, 스레드 경합 같은 이벤트를 수집하는 성능 분석 도구다",
+      "ESS 실시간 모니터링에서 동시 연결이 늘수록 SSE 데이터 전송이 지연되는 문제가 있었다",
+      "일반 서버 지표만으로는 원인을 찾기 어려워 JFR로 JVM 내부의 스레드 상태와 경합이 생기는 구간을 분석했다",
+      "데이터 전송 과정의 스레드 경합을 확인하고 전송 구조를 개선했다"
+    ],
+    "commonMistakes": [
+      "JFR을 로그 수집 도구나 외부 모니터링 서비스처럼 설명한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 70번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-jfr-monitor-enter",
+    "difficulty": "intermediate",
+    "question": "JFR에서 어떤 지표나 이벤트를 통해 문제를 발견했습니까?",
+    "expectedPoints": [
+      "Java Monitor Enter 이벤트를 확인했고, 이 이벤트는 다른 스레드가 점유한 모니터 락을 얻으려고 대기할 때 발생할 수 있다",
+      "여러 스레드가 같은 SSE 연결에 데이터를 보내는 과정에서 경합이 생기고 있었다",
+      "Redis 데이터 수신과 SSE 전송을 분리하고 각 SSE 연결에는 하나의 작업만 전송하도록 구조를 바꿨다",
+      "개선 후 같은 테스트에서 Java Monitor Enter 이벤트가 341건에서 0건으로 줄었다"
+    ],
+    "commonMistakes": [
+      "서버 자원을 늘려 해결했다고 말한다(락 경합을 구조 변경으로 없앴다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 71번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-backend-perf-for-cloud",
+    "difficulty": "intermediate",
+    "question": "백엔드 성능 문제 해결 경험이 클라우드 엔지니어에게 어떻게 도움이 됩니까?",
+    "expectedPoints": [
+      "응답 지연이나 장애가 생겼다고 반드시 인프라 자원이 부족한 것은 아니다",
+      "CPU 사용률이 낮아도 DB 커넥션 부족이나 애플리케이션 내부의 스레드 경합으로 문제가 생길 수 있다",
+      "실무에서 이런 문제를 직접 분석하고 해결해 봤기 때문에 인프라 지표와 애플리케이션 지표를 함께 보며 원인을 좁힐 수 있다",
+      "불필요한 자원 증설을 줄이고 실제 원인에 맞는 해결책을 제시할 수 있다"
+    ],
+    "commonMistakes": [
+      "지연이 생기면 먼저 서버를 증설하면 된다고 답한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 75번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-vm-vs-container",
+    "difficulty": "intermediate",
+    "question": "가상머신과 컨테이너의 차이는 무엇입니까?",
+    "expectedPoints": [
+      "가상머신은 하이퍼바이저로 물리 서버의 자원을 가상화하고 각각 독립적인 운영체제를 실행한다",
+      "컨테이너는 호스트 운영체제의 커널을 공유하면서 프로세스와 자원을 격리한다",
+      "가상머신은 운영체제 단위로 격리돼 격리 수준이 높고, 컨테이너는 가볍고 빨리 실행돼 서비스 배포와 확장에 유리하다"
+    ],
+    "commonMistakes": [
+      "컨테이너마다 Guest OS가 따로 있다고 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 76번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-hypervisor",
+    "difficulty": "intermediate",
+    "question": "하이퍼바이저가 무엇입니까?",
+    "expectedPoints": [
+      "하나의 물리 서버에서 여러 가상머신을 실행하도록 CPU, 메모리, 스토리지 같은 하드웨어 자원을 가상화하고 관리하는 소프트웨어 계층이다",
+      "물리 하드웨어 위에서 직접 실행되는 Type 1과 기존 운영체제 위에서 실행되는 Type 2로 나뉜다",
+      "데이터센터나 클라우드에서는 성능과 안정성 때문에 Type 1이 많이 쓰인다"
+    ],
+    "commonMistakes": [
+      "Type 1과 Type 2를 반대로 설명한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 77번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-cpu-spike-first-check",
+    "difficulty": "intermediate",
+    "question": "서버의 CPU 사용률이 갑자기 높아진다면 무엇부터 확인하겠습니까?",
+    "expectedPoints": [
+      "모니터링 지표로 CPU 사용률이 오른 시점과 지속시간을 먼저 확인한다",
+      "top이나 ps로 어떤 프로세스가 CPU를 많이 쓰는지 확인한다",
+      "트래픽이 늘었는지, 특정 프로세스에 문제가 생겼는지, 최근 배포나 설정 변경이 있었는지 함께 확인한다",
+      "원인을 파악한 뒤 필요하면 스케일 아웃이나 롤백을 하고, 안정화 후 근본 원인을 분석해 재발 방지 조치를 한다"
+    ],
+    "commonMistakes": [
+      "원인 확인 없이 바로 재시작하거나 서버를 증설한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 78번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-linux-resource-commands",
+    "difficulty": "intermediate",
+    "question": "리눅스 서버의 CPU, 메모리, 디스크 사용량은 어떤 명령어로 확인합니까?",
+    "expectedPoints": [
+      "CPU와 프로세스는 top이나 ps, 메모리는 free -h로 확인한다",
+      "디스크 전체 사용량은 df -h, 특정 디렉터리 사용량은 du -sh로 확인한다",
+      "디스크 I/O 병목은 iostat, 네트워크 연결과 포트 상태는 ss로 확인하고, 시스템과 서비스 로그는 journalctl로 본다"
+    ],
+    "commonMistakes": [
+      "df와 du의 용도를 바꿔 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 79번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-server-unreachable",
+    "difficulty": "intermediate",
+    "question": "서버에 접속할 수 없을 때 어떻게 원인을 파악하겠습니까?",
+    "expectedPoints": [
+      "서버가 실행 중인지, 특정 사용자만 접속이 안 되는지 전체가 안 되는지 장애 범위를 먼저 파악한다",
+      "네트워크 연결 상태와 DNS, 라우팅, 방화벽, Security Group을 순서대로 확인한다",
+      "SSH 접속 문제라면 22번 포트 접근 가능 여부, SSH 서비스 상태, 인증키 문제를 확인한다",
+      "서버 내부에 접근할 수 있다면 시스템 로그와 자원 사용량으로 서버 자체의 장애인지 판단한다"
+    ],
+    "commonMistakes": [
+      "장애 범위를 확인하지 않고 서버부터 재부팅한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 80번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-public-private-subnet",
+    "difficulty": "intermediate",
+    "question": "Public Subnet과 Private Subnet의 차이는 무엇입니까?",
+    "expectedPoints": [
+      "Public Subnet은 라우팅 테이블에 Internet Gateway로 가는 경로가 있어 인터넷과 직접 통신할 수 있고, 인스턴스가 직접 통신하려면 퍼블릭 IP와 보안 설정도 필요하다",
+      "Private Subnet은 Internet Gateway로 가는 직접 경로가 없고, 외부 인터넷에 나가야 하면 NAT Gateway 등을 쓴다",
+      "외부 요청을 받는 로드밸런서는 Public Subnet에, 애플리케이션 서버와 DB는 Private Subnet에 둬 외부 노출을 줄인다"
+    ],
+    "commonMistakes": [
+      "퍼블릭 IP 유무만으로 Public과 Private이 정해진다고 말한다(라우팅 테이블의 IGW 경로가 기준이다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 81번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-nat-vs-igw",
+    "difficulty": "intermediate",
+    "question": "NAT Gateway와 Internet Gateway의 차이는 무엇입니까?",
+    "expectedPoints": [
+      "Internet Gateway는 VPC의 자원이 인터넷과 직접 통신하도록 연결한다",
+      "NAT Gateway는 Private Subnet의 자원이 외부 인터넷으로 요청을 보내게 해 주지만, 외부에서 시작된 연결이 Private 인스턴스로 직접 들어오는 것은 허용하지 않는다",
+      "Private 서버가 외부 패키지를 받거나 외부 API를 호출할 때 Public NAT Gateway를 쓴다"
+    ],
+    "commonMistakes": [
+      "NAT Gateway로 외부에서 Private 서버에 접속할 수 있다고 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 82번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-l4-vs-l7",
+    "difficulty": "intermediate",
+    "question": "L4 로드밸런서와 L7 로드밸런서의 차이는 무엇입니까?",
+    "expectedPoints": [
+      "L4는 전송 계층에서 IP 주소와 포트 정보로 트래픽을 분산한다",
+      "L7은 애플리케이션 계층에서 HTTP 요청의 URL 경로, 헤더, 호스트 정보로 트래픽을 분산한다",
+      "AWS에서는 NLB가 L4, ALB가 L7이며, FlowTicket은 프론트엔드와 API 요청을 경로로 구분해야 해서 ALB를 썼다"
+    ],
+    "commonMistakes": [
+      "NLB와 ALB를 반대로 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 83번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-storage-types",
+    "difficulty": "intermediate",
+    "question": "블록 스토리지, 파일 스토리지, 오브젝트 스토리지의 차이는 무엇입니까?",
+    "expectedPoints": [
+      "블록 스토리지는 데이터를 블록 단위로 저장해 서버에 디스크처럼 연결하며 운영체제 디스크나 데이터베이스에 적합하다",
+      "파일 스토리지는 파일과 디렉터리 구조로 관리하며 여러 서버가 파일을 공유할 때 적합하다",
+      "오브젝트 스토리지는 데이터와 메타데이터를 하나의 객체로 저장해 이미지, 동영상, 백업 같은 대량 데이터에 적합하다",
+      "AWS에서는 각각 EBS, EFS, S3가 대표 서비스다"
+    ],
+    "commonMistakes": [
+      "S3를 데이터베이스 디스크로 쓰기에 적합하다고 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 86번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-cloud-access-security",
+    "difficulty": "intermediate",
+    "question": "클라우드 환경의 접근 권한과 보안을 어떻게 관리해야 합니까?",
+    "expectedPoints": [
+      "가장 중요한 것은 최소 권한 원칙이다",
+      "사용자와 서비스에 필요한 권한만 주고, AWS에서는 IAM Role과 Policy로 접근 권한을 관리한다",
+      "네트워크는 Public Subnet과 Private Subnet을 나누고 Security Group으로 필요한 포트와 접근 대상만 허용한다",
+      "비밀번호와 API Key는 코드에 직접 두지 않고 별도로 관리하며, CloudTrail 같은 서비스로 접근과 변경 이력을 추적한다"
+    ],
+    "commonMistakes": [
+      "편의를 위해 넓은 권한을 먼저 주고 나중에 줄이겠다고 답한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 90번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-priority-when-team-shrank",
+    "difficulty": "intermediate",
+    "question": "개발 인력이 줄어든 상황에서 업무 우선순위를 어떻게 설정했습니까?",
+    "expectedPoints": [
+      "프로젝트 막바지에 개발 인력이 줄어 감리 대응과 결과보고서 개편을 함께 맡게 됐다",
+      "감리 요청사항과 지적사항을 제출 기한별로 정리하고 외부 일정이 정해진 업무를 먼저 처리했다",
+      "보고서는 고객 협의가 필요한 항목과 바로 개발할 항목을 나누고, 미확정 항목은 데이터 출처·산식·단위를 정리해 확인을 요청한 뒤 답을 기다리는 동안 다른 항목을 개발했다",
+      "작업 공백을 줄여 감리 대응과 보고서 개편을 모두 기한 안에 마쳤다"
+    ],
+    "commonMistakes": [
+      "고객 회신을 기다리며 개발을 멈추거나 미확정 기준을 임의로 정했다고 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 93번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-customer-communication-difficulty",
+    "difficulty": "intermediate",
+    "question": "고객과 직접 소통할 때 가장 어려웠던 점은 무엇입니까?",
+    "expectedPoints": [
+      "가장 어려웠던 점은 ESS라는 도메인에 대한 이해가 부족했던 것이다",
+      "전압, 전류, 충·방전 효율 같은 전기 용어와 평가 기준이 많아 고객의 요구사항을 정확히 이해하기 어려웠다",
+      "시험 절차와 평가 기준을 따로 공부하고, 이해하지 못한 내용은 데이터 출처와 계산 방식을 정리해 고객에게 구체적으로 질문했다",
+      "이후 고객이 원하는 결과를 더 정확히 파악했고 요구사항을 반영하는 과정의 불필요한 수정도 줄였다"
+    ],
+    "commonMistakes": [
+      "어려움을 고객과의 갈등이나 성격 문제로 설명한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 94번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-dev-lead-hardest",
+    "difficulty": "intermediate",
+    "question": "개발팀장으로서 가장 어려웠던 경험은 무엇입니까?",
+    "expectedPoints": [
+      "7명으로 구성된 대학 창업팀에서 FIVLO 개발팀장을 맡았다",
+      "서비스 출시를 준비하던 중 프론트엔드 개발 인력에 공백이 생겨 예정된 일정 안에 개발을 끝내기 어려워졌다",
+      "백엔드 담당이었지만 남은 프론트엔드 화면 9개 중 5개를 직접 구현하고 나머지 4개는 팀원들과 역할을 조정해 분담했다",
+      "서비스 출시까지 마쳤고, 리더는 팀 전체의 목표를 기준으로 상황에 맞게 역할을 조정해야 한다는 점을 배웠다"
+    ],
+    "commonMistakes": [
+      "남은 화면을 전부 혼자 만든 것처럼 말한다(5개 직접, 4개 분담)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 104번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-memorable-award-project",
+    "difficulty": "intermediate",
+    "question": "수상한 프로젝트 중 가장 기억에 남는 프로젝트는 무엇입니까?",
+    "expectedPoints": [
+      "2023 오픈소스 SW 아이디어 해커톤에서 최우수상을 받은 배달비 공유 애플리케이션이다",
+      "제한된 시간 안에 공동 주문 모집, 참여 인원 관리, 지도, 실시간 채팅 기능을 구현해야 했다",
+      "백엔드를 맡아 꼭 필요한 핵심 기능부터 구현했고, 아이디어 발표에 그치지 않고 실제로 동작하는 서비스로 완성했다",
+      "제한된 시간과 자원 안에서 우선순위를 정하고 팀원들과 협업해 결과를 만드는 것이 중요하다는 점을 배웠다"
+    ],
+    "commonMistakes": [
+      "팀 수상을 혼자 만든 성과처럼 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 109번",
+    "sourceCommit": "notion:2026-11-29"
+  },
+  {
+    "topic": "Integrated_Prep",
+    "conceptKey": "ktds40-learn-new-tech-fast",
+    "difficulty": "intermediate",
+    "question": "처음 접하는 기술을 단기간에 학습하고 실제로 적용한 경험이 있습니까?",
+    "expectedPoints": [
+      "ESS 실시간 모니터링의 전송 지연을 해결하려고 처음 써 보는 JFR을 학습해 적용했다",
+      "일반 로그와 서버 지표만으로는 JVM 내부에서 생기는 문제를 파악하기 어려웠다",
+      "JFR 공식 문서와 이벤트의 의미를 공부하고 테스트 환경에서 기록을 수집하며 분석 방법을 익혔고, Java Monitor Enter 이벤트로 스레드 경합을 발견해 데이터 수신과 전송 구조를 개선했다",
+      "모든 기능을 처음부터 배우기보다 해결할 문제를 명확히 하고 필요한 기능부터 학습해 적용하는 편이다"
+    ],
+    "commonMistakes": [
+      "어떻게 학습했는지는 빼고 결과만 말한다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 110번",
+    "sourceCommit": "notion:2026-11-29"
+  }
+]
