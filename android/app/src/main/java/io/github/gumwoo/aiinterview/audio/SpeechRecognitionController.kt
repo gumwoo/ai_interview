@@ -17,7 +17,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 /**
- * Android SpeechRecognizer로 한 번씩 듣는다. 기기 내 인식을 먼저 쓰고, 한국어를 처리하지 못하면 시스템 음성 서비스로 넘어간다.
+ * Android SpeechRecognizer로 한 번씩 듣는다. 답변 하나를 끝까지 듣도록 다시 켜는 일은 InterviewViewModel이 맡는다. 기기 내 인식을 먼저 쓰고, 한국어를 처리하지 못하면 시스템 음성 서비스로 넘어간다.
  * 시스템 서비스를 쓰면 음성이 네트워크로 전송될 수 있어 [usedCloudRecognition]으로 알린다.
  */
 class SpeechRecognitionController(context: Context) : SpeechInput {

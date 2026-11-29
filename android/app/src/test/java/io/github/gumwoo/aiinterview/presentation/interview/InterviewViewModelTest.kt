@@ -33,9 +33,12 @@ class InterviewViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val api = FakeApi()
     private val output = FakeOutput()
-    private val input = FakeInput()
+    private val input = FakeInput { clock += listenMillis }
     private var nextId = 0
     private var clock = 0L
+
+    /** 인식 한 번에 걸리는 시간. */
+    private var listenMillis = 5_000L
 
     private fun viewModel() = InterviewViewModel(
         api = api,
@@ -59,7 +62,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `reads question then listens and waits for confirmation`() = runTest {
-        input.results += ListenResult.Recognized("제 답변입니다")
+        input.say("제 답변입니다")
         val vm = viewModel()
 
         vm.start()
@@ -75,8 +78,8 @@ class InterviewViewModelTest {
 
     @Test
     fun `sends edited answer then speaks feedback and next question`() = runTest {
-        input.results += ListenResult.Recognized("초안")
-        input.results += ListenResult.Recognized("둘째 답변")
+        input.say("초안")
+        input.say("둘째 답변")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -97,8 +100,8 @@ class InterviewViewModelTest {
 
     @Test
     fun `resends same request id after network failure`() = runTest {
-        input.results += ListenResult.Recognized("답변")
-        input.results += ListenResult.Recognized("다음")
+        input.say("답변")
+        input.say("다음")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -124,8 +127,8 @@ class InterviewViewModelTest {
 
     @Test
     fun `new answer gets new request id`() = runTest {
-        input.results += ListenResult.Recognized("하나")
-        input.results += ListenResult.Recognized("둘")
+        input.say("하나")
+        input.say("둘")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -152,7 +155,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `retries start with same request id`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         api.startFailure = ApiException.Server(503, "LLM_UNAVAILABLE", "일시 장애")
         val vm = viewModel()
         vm.start()
@@ -180,7 +183,7 @@ class InterviewViewModelTest {
         assertEquals(InterviewError.SpeechNotUnderstood, vm.state.value.error)
 
         vm.onTranscriptChange("글자로 쓴 답변")
-        input.results += ListenResult.Recognized("다음")
+        input.say("다음")
         vm.submit()
         advanceUntilIdle()
 
@@ -202,7 +205,7 @@ class InterviewViewModelTest {
     @Test
     fun `continues when text to speech fails`() = runTest {
         output.works = false
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         val vm = viewModel()
 
         vm.start()
@@ -214,8 +217,8 @@ class InterviewViewModelTest {
 
     @Test
     fun `appends to existing answer when listening again`() = runTest {
-        input.results += ListenResult.Recognized("앞부분")
-        input.results += ListenResult.Recognized("뒷부분")
+        input.say("앞부분")
+        input.say("뒷부분")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -228,7 +231,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `keeps existing text when appended speech fails`() = runTest {
-        input.results += ListenResult.Recognized("앞부분")
+        input.say("앞부분")
         input.results += ListenResult.NotUnderstood
         val vm = viewModel()
         vm.start()
@@ -241,9 +244,66 @@ class InterviewViewModelTest {
     }
 
     @Test
+    fun `keeps listening when recognizer stops at a pause`() = runTest {
+        input.results += ListenResult.Recognized("앞부분")
+        input.results += ListenResult.Recognized("뒷부분")
+        val vm = viewModel()
+
+        vm.start()
+        advanceUntilIdle()
+
+        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
+        assertEquals("앞부분 뒷부분", vm.state.value.transcript)
+        assertNull(vm.state.value.error)
+    }
+
+    @Test
+    fun `keeps listening through short silence and stops after long silence`() = runTest {
+        listenMillis = 1_000L
+        input.results += ListenResult.Recognized("앞부분")
+        input.results += ListenResult.NotUnderstood
+        input.results += ListenResult.Recognized("뒷부분")
+        val vm = viewModel()
+
+        vm.start()
+        advanceUntilIdle()
+
+        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
+        assertEquals("앞부분 뒷부분", vm.state.value.transcript)
+    }
+
+    @Test
+    fun `stops listening right away when done speaking is pressed`() = runTest {
+        input.results += ListenResult.Recognized("앞부분")
+        input.results += ListenResult.Recognized("뒷부분")
+        val vm = viewModel()
+        input.duringListen = { vm.stopListening() }
+
+        vm.start()
+        advanceUntilIdle()
+
+        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
+        assertEquals("앞부분", vm.state.value.transcript)
+    }
+
+    @Test
+    fun `keeps partial speech when recognizer does not understand`() = runTest {
+        input.partials += "중간까지 한 말"
+        input.results += ListenResult.NotUnderstood
+        val vm = viewModel()
+
+        vm.start()
+        advanceUntilIdle()
+
+        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
+        assertEquals("중간까지 한 말", vm.state.value.transcript)
+        assertNull(vm.state.value.error)
+    }
+
+    @Test
     fun `shows partial speech while listening`() = runTest {
         input.partials += "중간"
-        input.results += ListenResult.Recognized("끝")
+        input.say("끝")
         val vm = viewModel()
         var sawPartial = false
         input.onPartialDelivered = { sawPartial = vm.state.value.transcript == "중간" }
@@ -257,7 +317,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `finishes with summary when session completes`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         api.nextTurn = null
         val vm = viewModel()
         vm.start()
@@ -273,7 +333,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `ends interview on request and stops audio`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -288,7 +348,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `retries ending after failure`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -309,8 +369,8 @@ class InterviewViewModelTest {
 
     @Test
     fun `new answer after a non retryable failure gets new request id`() = runTest {
-        input.results += ListenResult.Recognized("답변")
-        input.results += ListenResult.Recognized("다음")
+        input.say("답변")
+        input.say("다음")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -331,7 +391,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `marks spoken sentence while speaking and clears it afterwards`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         output.progress = listOf(0)
         val vm = viewModel()
         var seen: Int? = null
@@ -346,8 +406,8 @@ class InterviewViewModelTest {
 
     @Test
     fun `keeps conversation history in order`() = runTest {
-        input.results += ListenResult.Recognized("내 답변")
-        input.results += ListenResult.Recognized("다음")
+        input.say("내 답변")
+        input.say("다음")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -368,8 +428,8 @@ class InterviewViewModelTest {
 
     @Test
     fun `replays question without adding to history`() = runTest {
-        input.results += ListenResult.Recognized("하나")
-        input.results += ListenResult.Recognized("둘")
+        input.say("하나")
+        input.say("둘")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -415,7 +475,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `records call duration when finished`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         clock = 1_000
         val vm = viewModel()
         vm.start()
@@ -445,7 +505,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `answered alarm starts scheduled session for its date`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         val vm = viewModel()
         vm.showIncoming(IncomingCall(LocalDate.parse("2026-11-03")))
 
@@ -459,7 +519,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `practice starts call directly without incoming screen`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         val vm = viewModel()
 
         vm.answer()
@@ -472,7 +532,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `test call and manual start use manual session`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         val vm = viewModel()
         vm.showIncoming(IncomingCall(scheduledDate = null))
 
@@ -484,7 +544,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `falls back to manual when scheduled session already exists`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         api.scheduledExists = true
         val vm = viewModel()
         vm.showIncoming(IncomingCall(LocalDate.parse("2026-11-03")))
@@ -499,7 +559,7 @@ class InterviewViewModelTest {
 
     @Test
     fun `reset returns to idle`() = runTest {
-        input.results += ListenResult.Recognized("답변")
+        input.say("답변")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
@@ -537,12 +597,21 @@ class InterviewViewModelTest {
         }
     }
 
-    private class FakeInput : SpeechInput {
+    private class FakeInput(private val onListen: () -> Unit) : SpeechInput {
         val results = ArrayDeque<ListenResult>()
         val partials = ArrayDeque<String>()
         var onPartialDelivered: () -> Unit = {}
+        var duringListen: () -> Unit = {}
+
+        /** 한 번 말하고 멈춘다. */
+        fun say(text: String) {
+            results += ListenResult.Recognized(text)
+            results += ListenResult.NotUnderstood
+        }
 
         override suspend fun listen(onPartial: (String) -> Unit): ListenResult {
+            onListen()
+            duringListen()
             partials.removeFirstOrNull()?.let {
                 onPartial(it)
                 onPartialDelivered()
