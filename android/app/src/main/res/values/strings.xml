@@ -109,6 +109,7 @@
     <string name="topic_ai_incident_analysis">AI 장애 분석</string>
     <string name="topic_cost_cloudops">비용·클라우드 운영</string>
     <string name="topic_motivation_collaboration">지원동기·협업</string>
+    <string name="topic_integrated_prep">통합대비</string>
     <string name="topic_unknown">기타</string>
 
     <string name="call_connecting">연결 중</string>

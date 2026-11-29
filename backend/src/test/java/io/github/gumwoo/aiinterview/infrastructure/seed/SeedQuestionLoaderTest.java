@@ -21,9 +21,9 @@ class SeedQuestionLoaderTest {
 	private static final Set<String> TOPICS = Set.of("Docker_Container", "Kubernetes_EKS", "Resource_Autoscaling",
 			"AWS_Network", "Terraform_IaC", "CICD_GitOps", "Cloud_Security", "Monitoring_Incident",
 			"Linux_Virtualization", "DB_Redis_Messaging", "FlowTicket_Project", "ESS_Grid_Practice",
-			"AI_Incident_Analysis", "Cost_CloudOps", "Motivation_Collaboration");
+			"AI_Incident_Analysis", "Cost_CloudOps", "Motivation_Collaboration", "Integrated_Prep");
 
-	private static final int SEED_COUNT = 251;
+	private static final int SEED_COUNT = 290;
 
 	@Autowired
 	private SeedQuestionLoader loader;
