@@ -61,53 +61,45 @@ class InterviewViewModelTest {
     }
 
     @Test
-    fun `reads question then listens and waits for confirmation`() = runTest {
+    fun `sends recognized answer without confirmation`() = runTest {
         input.say("제 답변입니다")
         val vm = viewModel()
 
         vm.start()
         advanceUntilIdle()
 
-        assertEquals(listOf("질문1"), output.spoken)
-        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
-        assertEquals("제 답변입니다", vm.state.value.transcript)
+        assertEquals("제 답변입니다", api.answers.single().recognizedText)
+        assertEquals(10L, api.answers.single().turnId)
+        assertEquals(listOf("질문1", "피드백", "질문2"), output.spoken)
         assertEquals("2026-11-02", api.started.single().scheduledDate)
         assertEquals(listOf("Kubernetes"), api.started.single().topics)
-        assertTrue(api.answers.isEmpty())
     }
 
     @Test
-    fun `sends edited answer then speaks feedback and next question`() = runTest {
-        input.say("초안")
-        input.say("둘째 답변")
+    fun `sends typed answer then speaks feedback and next question`() = runTest {
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
 
-        vm.onTranscriptChange("고친 답변")
+        vm.onTranscriptChange("글자로 쓴 답변")
         vm.submit()
         advanceUntilIdle()
 
-        assertEquals("고친 답변", api.answers.single().recognizedText)
+        assertEquals("글자로 쓴 답변", api.answers.single().recognizedText)
         assertEquals(10L, api.answers.single().turnId)
         assertEquals(listOf("질문1", "피드백", "질문2"), output.spoken)
         val state = vm.state.value
         assertEquals("질문2", state.questionText)
         assertEquals(11L, state.turnId)
-        assertEquals("둘째 답변", state.transcript)
         assertEquals("PARTIAL", state.verdict)
     }
 
     @Test
     fun `resends same request id after network failure`() = runTest {
         input.say("답변")
-        input.say("다음")
+        api.answerFailure = ApiException.Network(IOException("끊김"))
         val vm = viewModel()
         vm.start()
-        advanceUntilIdle()
-        api.answerFailure = ApiException.Network(IOException("끊김"))
-
-        vm.submit()
         advanceUntilIdle()
 
         assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
@@ -133,11 +125,7 @@ class InterviewViewModelTest {
         vm.start()
         advanceUntilIdle()
 
-        vm.submit()
-        advanceUntilIdle()
-        vm.submit()
-        advanceUntilIdle()
-
+        assertEquals(listOf("하나", "둘"), api.answers.map { it.recognizedText })
         assertEquals(2, api.answers.map { it.clientRequestId }.distinct().size)
     }
 
@@ -183,7 +171,6 @@ class InterviewViewModelTest {
         assertEquals(InterviewError.SpeechNotUnderstood, vm.state.value.error)
 
         vm.onTranscriptChange("글자로 쓴 답변")
-        input.say("다음")
         vm.submit()
         advanceUntilIdle()
 
@@ -211,36 +198,36 @@ class InterviewViewModelTest {
         vm.start()
         advanceUntilIdle()
 
-        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
-        assertEquals("답변", vm.state.value.transcript)
+        assertEquals("답변", api.answers.single().recognizedText)
     }
 
     @Test
     fun `appends to existing answer when listening again`() = runTest {
-        input.say("앞부분")
-        input.say("뒷부분")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
+        vm.onTranscriptChange("앞부분")
+        input.say("뒷부분")
 
         vm.listen(append = true)
         advanceUntilIdle()
 
-        assertEquals("앞부분 뒷부분", vm.state.value.transcript)
+        assertEquals("앞부분 뒷부분", api.answers.single().recognizedText)
     }
 
     @Test
     fun `keeps existing text when appended speech fails`() = runTest {
-        input.say("앞부분")
-        input.results += ListenResult.NotUnderstood
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
+        vm.onTranscriptChange("앞부분")
 
         vm.listen(append = true)
         advanceUntilIdle()
 
+        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
         assertEquals("앞부분", vm.state.value.transcript)
+        assertTrue(api.answers.isEmpty())
     }
 
     @Test
@@ -252,9 +239,7 @@ class InterviewViewModelTest {
         vm.start()
         advanceUntilIdle()
 
-        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
-        assertEquals("앞부분 뒷부분", vm.state.value.transcript)
-        assertNull(vm.state.value.error)
+        assertEquals("앞부분 뒷부분", api.answers.single().recognizedText)
     }
 
     @Test
@@ -268,8 +253,7 @@ class InterviewViewModelTest {
         vm.start()
         advanceUntilIdle()
 
-        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
-        assertEquals("앞부분 뒷부분", vm.state.value.transcript)
+        assertEquals("앞부분 뒷부분", api.answers.single().recognizedText)
     }
 
     @Test
@@ -277,13 +261,16 @@ class InterviewViewModelTest {
         input.results += ListenResult.Recognized("앞부분")
         input.results += ListenResult.Recognized("뒷부분")
         val vm = viewModel()
-        input.duringListen = { vm.stopListening() }
+        var pressDone = true
+        input.duringListen = {
+            if (pressDone) vm.stopListening()
+            pressDone = false
+        }
 
         vm.start()
         advanceUntilIdle()
 
-        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
-        assertEquals("앞부분", vm.state.value.transcript)
+        assertEquals("앞부분", api.answers.first().recognizedText)
     }
 
     @Test
@@ -295,9 +282,7 @@ class InterviewViewModelTest {
         vm.start()
         advanceUntilIdle()
 
-        assertEquals(InterviewPhase.REVIEW, vm.state.value.phase)
-        assertEquals("중간까지 한 말", vm.state.value.transcript)
-        assertNull(vm.state.value.error)
+        assertEquals("중간까지 한 말", api.answers.single().recognizedText)
     }
 
     @Test
@@ -312,7 +297,7 @@ class InterviewViewModelTest {
         advanceUntilIdle()
 
         assertTrue(sawPartial)
-        assertEquals("끝", vm.state.value.transcript)
+        assertEquals("끝", api.answers.single().recognizedText)
     }
 
     @Test
@@ -320,10 +305,8 @@ class InterviewViewModelTest {
         input.say("답변")
         api.nextTurn = null
         val vm = viewModel()
-        vm.start()
-        advanceUntilIdle()
 
-        vm.submit()
+        vm.start()
         advanceUntilIdle()
 
         assertEquals(InterviewPhase.FINISHED, vm.state.value.phase)
@@ -370,17 +353,14 @@ class InterviewViewModelTest {
     @Test
     fun `new answer after a non retryable failure gets new request id`() = runTest {
         input.say("답변")
-        input.say("다음")
+        api.answerFailure = ApiException.Server(429, "LLM_QUOTA_EXCEEDED", "상한 초과")
         val vm = viewModel()
         vm.start()
-        advanceUntilIdle()
-        api.answerFailure = ApiException.Server(429, "LLM_QUOTA_EXCEEDED", "상한 초과")
-
-        vm.submit()
         advanceUntilIdle()
 
         assertNull(vm.state.value.retryAction)
         assertEquals("상한 초과", (vm.state.value.error as InterviewError.Server).message)
+        assertEquals("답변", vm.state.value.transcript)
 
         api.answerFailure = null
         vm.submit()
@@ -407,12 +387,9 @@ class InterviewViewModelTest {
     @Test
     fun `keeps conversation history in order`() = runTest {
         input.say("내 답변")
-        input.say("다음")
         val vm = viewModel()
-        vm.start()
-        advanceUntilIdle()
 
-        vm.submit()
+        vm.start()
         advanceUntilIdle()
 
         assertEquals(
@@ -428,8 +405,6 @@ class InterviewViewModelTest {
 
     @Test
     fun `replays question without adding to history`() = runTest {
-        input.say("하나")
-        input.say("둘")
         val vm = viewModel()
         vm.start()
         advanceUntilIdle()
