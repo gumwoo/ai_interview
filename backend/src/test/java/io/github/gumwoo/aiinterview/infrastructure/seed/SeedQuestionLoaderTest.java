@@ -23,7 +23,7 @@ class SeedQuestionLoaderTest {
 			"Linux_Virtualization", "DB_Redis_Messaging", "FlowTicket_Project", "ESS_Grid_Practice",
 			"AI_Incident_Analysis", "Cost_CloudOps", "Motivation_Collaboration", "Integrated_Prep");
 
-	private static final int SEED_COUNT = 290;
+	private static final int SEED_COUNT = 291;
 
 	@Autowired
 	private SeedQuestionLoader loader;
