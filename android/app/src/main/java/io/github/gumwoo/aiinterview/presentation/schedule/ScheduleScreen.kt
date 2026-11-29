@@ -3,6 +3,7 @@ package io.github.gumwoo.aiinterview.presentation.schedule
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
@@ -249,7 +250,8 @@ private fun PermissionNotices(@Suppress("UNUSED_PARAMETER") refreshKey: Int) {
             )
         }
     }
-    if (!notifications.canUseFullScreenIntent()) {
+    // Android 13 이하는 전체 화면 알림이 따로 막히지 않는다.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && !notifications.canUseFullScreenIntent()) {
         Notice(R.string.notice_full_screen_title, R.string.notice_full_screen_text) {
             context.openSettings(
                 Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, "package:${context.packageName}".toUri()),

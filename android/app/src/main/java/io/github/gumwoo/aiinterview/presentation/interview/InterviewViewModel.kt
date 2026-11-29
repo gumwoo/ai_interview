@@ -77,7 +77,8 @@ data class InterviewUiState(
 )
 
 /**
- * 면접 통화 상태를 맡는다. 질문 읽기 → 듣기 → 확인 → 채점 → 피드백 읽기 → 다음 질문 순서로 움직인다.
+ * 면접 통화 상태를 맡는다. 질문 읽기 → 듣기 → 채점 → 피드백 읽기 → 다음 질문 순서로 움직인다.
+ * 답변을 알아듣지 못했거나 보내지 못했을 때만 확인 단계에서 멈춘다.
  * 답변을 보낼 때 만든 요청 ID는 성공할 때까지 유지해, 응답을 못 받고 다시 보내도 서버가 한 번만 채점하게 한다.
  */
 class InterviewViewModel(
@@ -240,20 +241,22 @@ class InterviewViewModel(
     }
 
     private fun sendPendingAnswer() {
+        run { sendAnswer() }
+    }
+
+    private suspend fun sendAnswer() {
         val request = pendingAnswer ?: return
         val sessionId = _state.value.sessionId ?: return
-        run {
-            _state.update { it.copy(phase = InterviewPhase.GRADING, error = null, retryAction = null, hint = null) }
-            val answer = call(RetryAction.SUBMIT) { api.submitAnswer(sessionId, request) } ?: return@run
-            pendingAnswer = null
-            lastAnswer = answer
-            _state.update {
-                it.copy(
-                    history = it.history + CallLine(false, request.recognizedText) + CallLine(true, answer.feedbackToSpeak),
-                )
-            }
-            handleAnswer(answer)
+        _state.update { it.copy(phase = InterviewPhase.GRADING, error = null, retryAction = null, hint = null) }
+        val answer = call(RetryAction.SUBMIT) { api.submitAnswer(sessionId, request) } ?: return
+        pendingAnswer = null
+        lastAnswer = answer
+        _state.update {
+            it.copy(
+                history = it.history + CallLine(false, request.recognizedText) + CallLine(true, answer.feedbackToSpeak),
+            )
         }
+        handleAnswer(answer)
     }
 
     private suspend fun handleAnswer(answer: AnswerResponse) {
@@ -351,6 +354,13 @@ class InterviewViewModel(
             result == ListenResult.Unavailable -> InterviewError.SpeechUnavailable
             text == startedWith -> InterviewError.SpeechNotUnderstood
             else -> null
+        }
+        // 알아들었으면 확인 없이 바로 보낸다. 못 알아들었거나 보내기에 실패하면 확인 창에서 고치거나 다시 보낸다.
+        val turnId = _state.value.turnId
+        if (error == null && turnId != null) {
+            pendingAnswer = AnswerRequest(turnId, text, newRequestId())
+            sendAnswer()
+            return
         }
         _state.update { it.copy(phase = InterviewPhase.REVIEW, transcript = text, error = error) }
     }
