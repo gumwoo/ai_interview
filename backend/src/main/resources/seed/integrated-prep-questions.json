@@ -283,6 +283,23 @@
   },
   {
     "topic": "Integrated_Prep",
+    "conceptKey": "integrated-fault-injection-method",
+    "difficulty": "intermediate",
+    "question": "장애를 구체적으로 어떤 방식으로 발생시켰습니까?",
+    "expectedPoints": [
+      "실제 구현한 방식에 맞춰, 장애별로 어떤 도구와 조건으로 장애를 발생시켰는지 말한다",
+      "가능한 방법 예시: CPU 부하는 연산 작업 반복 실행이나 CPU Limit 제한, DB 커넥션 부족은 커넥션 풀 축소나 커넥션 장시간 점유, Redis 응답 지연은 네트워크 지연 주입이나 테스트용 응답 지연 설정이다",
+      "실제로 장애가 발생했음을 어떤 지표로 확인했는지까지 말한다(CPU 사용률, HikariCP 커넥션 대기, Redis 응답시간 등)"
+    ],
+    "commonMistakes": [
+      "노션의 주입 방법 예시를 실제 구현을 확인하지 않고 자신의 경험처럼 말한다",
+      "장애를 만든 방법만 말하고 실제로 장애가 났음을 확인한 지표는 빠뜨린다"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 53번",
+    "sourceCommit": "notion:2026-11-30"
+  },
+  {
+    "topic": "Integrated_Prep",
     "conceptKey": "integrated-prometheus-metrics",
     "difficulty": "intermediate",
     "question": "Prometheus에서 어떤 지표들을 수집했습니까?",
