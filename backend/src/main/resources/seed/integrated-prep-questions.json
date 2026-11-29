@@ -1,7 +1,7 @@
 [
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-self-introduction",
+    "conceptKey": "integrated-self-introduction",
     "difficulty": "intermediate",
     "question": "KT DS Cloud/Infra Engineering 면접이라고 생각하고, 간단하게 자기소개 부탁드립니다.",
     "expectedPoints": [
@@ -19,7 +19,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-why-cloud-role",
+    "conceptKey": "integrated-why-cloud-role",
     "difficulty": "intermediate",
     "question": "백엔드 개발 경험이 많은데 왜 클라우드 직무에 지원했습니까?",
     "expectedPoints": [
@@ -35,7 +35,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-cloud-vs-backend-role",
+    "conceptKey": "integrated-cloud-vs-backend-role",
     "difficulty": "intermediate",
     "question": "클라우드 엔지니어와 백엔드 개발자의 역할 차이는 무엇이라고 생각합니까?",
     "expectedPoints": [
@@ -51,7 +51,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-why-ktds",
+    "conceptKey": "integrated-why-ktds",
     "difficulty": "intermediate",
     "question": "다른 클라우드 기업이 아닌 KT DS에 지원한 이유는 무엇입니까?",
     "expectedPoints": [
@@ -67,7 +67,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-growth-plan",
+    "conceptKey": "integrated-growth-plan",
     "difficulty": "intermediate",
     "question": "입사 후 어떤 클라우드 엔지니어로 성장하고 싶습니까?",
     "expectedPoints": [
@@ -83,7 +83,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-flowticket-architecture",
+    "conceptKey": "integrated-flowticket-architecture",
     "difficulty": "intermediate",
     "question": "FlowTicket의 전체 인프라 아키텍처를 설명해 주세요.",
     "expectedPoints": [
@@ -99,7 +99,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-request-flow-to-api",
+    "conceptKey": "integrated-request-flow-to-api",
     "difficulty": "intermediate",
     "question": "사용자의 요청이 들어와 API 서버에 도달하기까지의 과정을 설명해 주세요.",
     "expectedPoints": [
@@ -116,7 +116,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-terraform-resources",
+    "conceptKey": "integrated-terraform-resources",
     "difficulty": "intermediate",
     "question": "Terraform으로 구체적으로 어떤 자원을 구축했습니까?",
     "expectedPoints": [
@@ -132,7 +132,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-console-vs-terraform",
+    "conceptKey": "integrated-console-vs-terraform",
     "difficulty": "intermediate",
     "question": "콘솔에서 직접 구축하는 것과 Terraform을 사용하는 것의 차이는 무엇입니까?",
     "expectedPoints": [
@@ -148,7 +148,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-infra-to-deploy-flow",
+    "conceptKey": "integrated-infra-to-deploy-flow",
     "difficulty": "intermediate",
     "question": "인프라 변경부터 애플리케이션 배포까지 어떤 흐름으로 진행됩니까?",
     "expectedPoints": [
@@ -165,7 +165,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-ai-coding-usage",
+    "conceptKey": "integrated-ai-coding-usage",
     "difficulty": "intermediate",
     "question": "전체 프로젝트에서 AI 코딩 도구를 어느 정도 활용했습니까?",
     "expectedPoints": [
@@ -182,7 +182,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-ai-infra-code-verification",
+    "conceptKey": "integrated-ai-infra-code-verification",
     "difficulty": "intermediate",
     "question": "AI가 생성한 인프라 코드의 안전성과 정확성을 어떻게 검증했습니까?",
     "expectedPoints": [
@@ -199,7 +199,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-100k-requests-meaning",
+    "conceptKey": "integrated-queue-entry-requests-meaning",
     "difficulty": "intermediate",
     "question": "10만 건을 정상 처리했다는 것이 정확히 무엇을 의미합니까?",
     "expectedPoints": [
@@ -215,7 +215,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-load-test-environment",
+    "conceptKey": "integrated-load-test-environment",
     "difficulty": "intermediate",
     "question": "부하 테스트는 어떤 환경에서 진행했습니까?",
     "expectedPoints": [
@@ -232,7 +232,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-latency-p95-error-rate",
+    "conceptKey": "integrated-latency-percentile-error-rate",
     "difficulty": "intermediate",
     "question": "부하 테스트에서 평균 응답시간, p95, 에러율은 각각 얼마였습니까?",
     "expectedPoints": [
@@ -249,7 +249,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-ai-analyzer-flow",
+    "conceptKey": "integrated-ai-analyzer-flow",
     "difficulty": "intermediate",
     "question": "개발한 AI 장애 분석 도구의 전체 동작 과정을 설명해 주세요.",
     "expectedPoints": [
@@ -266,7 +266,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-prometheus-metrics",
+    "conceptKey": "integrated-prometheus-metrics",
     "difficulty": "intermediate",
     "question": "Prometheus에서 어떤 지표들을 수집했습니까?",
     "expectedPoints": [
@@ -283,7 +283,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-rule-vs-ai-analysis",
+    "conceptKey": "integrated-rule-vs-ai-analysis",
     "difficulty": "intermediate",
     "question": "규칙 기반 분석과 AI 기반 분석의 차이는 무엇입니까?",
     "expectedPoints": [
@@ -299,7 +299,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-investigation-time-measurement",
+    "conceptKey": "integrated-investigation-time-measurement",
     "difficulty": "intermediate",
     "question": "AI 장애 분석 도구로 초기 조사 시간이 8분에서 3분으로 줄었다는 것은 어떻게 측정했습니까?",
     "expectedPoints": [
@@ -317,7 +317,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-ess-system-overview",
+    "conceptKey": "integrated-ess-system-overview",
     "difficulty": "intermediate",
     "question": "ESS 성능평가 시스템은 어떤 시스템입니까?",
     "expectedPoints": [
@@ -334,7 +334,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-ess-query-3s-to-223ms",
+    "conceptKey": "integrated-ess-query-speedup",
     "difficulty": "intermediate",
     "question": "ESS 데이터 조회 속도를 3.26초에서 223ms로 개선한 과정을 설명해 주세요.",
     "expectedPoints": [
@@ -351,7 +351,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-jfr-usage",
+    "conceptKey": "integrated-jfr-usage",
     "difficulty": "intermediate",
     "question": "JFR이 무엇이고 어떤 상황에서 사용했습니까?",
     "expectedPoints": [
@@ -368,7 +368,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-jfr-monitor-enter",
+    "conceptKey": "integrated-jfr-monitor-enter",
     "difficulty": "intermediate",
     "question": "JFR에서 어떤 지표나 이벤트를 통해 문제를 발견했습니까?",
     "expectedPoints": [
@@ -385,7 +385,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-backend-perf-for-cloud",
+    "conceptKey": "integrated-backend-perf-for-cloud",
     "difficulty": "intermediate",
     "question": "백엔드 성능 문제 해결 경험이 클라우드 엔지니어에게 어떻게 도움이 됩니까?",
     "expectedPoints": [
@@ -402,7 +402,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-vm-vs-container",
+    "conceptKey": "integrated-vm-vs-container",
     "difficulty": "intermediate",
     "question": "가상머신과 컨테이너의 차이는 무엇입니까?",
     "expectedPoints": [
@@ -418,7 +418,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-hypervisor",
+    "conceptKey": "integrated-hypervisor",
     "difficulty": "intermediate",
     "question": "하이퍼바이저가 무엇입니까?",
     "expectedPoints": [
@@ -434,7 +434,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-cpu-spike-first-check",
+    "conceptKey": "integrated-cpu-spike-first-check",
     "difficulty": "intermediate",
     "question": "서버의 CPU 사용률이 갑자기 높아진다면 무엇부터 확인하겠습니까?",
     "expectedPoints": [
@@ -451,7 +451,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-linux-resource-commands",
+    "conceptKey": "integrated-linux-resource-commands",
     "difficulty": "intermediate",
     "question": "리눅스 서버의 CPU, 메모리, 디스크 사용량은 어떤 명령어로 확인합니까?",
     "expectedPoints": [
@@ -467,7 +467,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-server-unreachable",
+    "conceptKey": "integrated-server-unreachable",
     "difficulty": "intermediate",
     "question": "서버에 접속할 수 없을 때 어떻게 원인을 파악하겠습니까?",
     "expectedPoints": [
@@ -484,7 +484,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-public-private-subnet",
+    "conceptKey": "integrated-public-private-subnet",
     "difficulty": "intermediate",
     "question": "Public Subnet과 Private Subnet의 차이는 무엇입니까?",
     "expectedPoints": [
@@ -500,7 +500,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-nat-vs-igw",
+    "conceptKey": "integrated-nat-vs-igw",
     "difficulty": "intermediate",
     "question": "NAT Gateway와 Internet Gateway의 차이는 무엇입니까?",
     "expectedPoints": [
@@ -516,7 +516,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-l4-vs-l7",
+    "conceptKey": "integrated-transport-vs-application-lb",
     "difficulty": "intermediate",
     "question": "L4 로드밸런서와 L7 로드밸런서의 차이는 무엇입니까?",
     "expectedPoints": [
@@ -532,7 +532,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-storage-types",
+    "conceptKey": "integrated-storage-types",
     "difficulty": "intermediate",
     "question": "블록 스토리지, 파일 스토리지, 오브젝트 스토리지의 차이는 무엇입니까?",
     "expectedPoints": [
@@ -549,7 +549,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-cloud-access-security",
+    "conceptKey": "integrated-cloud-access-security",
     "difficulty": "intermediate",
     "question": "클라우드 환경의 접근 권한과 보안을 어떻게 관리해야 합니까?",
     "expectedPoints": [
@@ -566,7 +566,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-priority-when-team-shrank",
+    "conceptKey": "integrated-priority-when-team-shrank",
     "difficulty": "intermediate",
     "question": "개발 인력이 줄어든 상황에서 업무 우선순위를 어떻게 설정했습니까?",
     "expectedPoints": [
@@ -583,7 +583,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-customer-communication-difficulty",
+    "conceptKey": "integrated-customer-communication-difficulty",
     "difficulty": "intermediate",
     "question": "고객과 직접 소통할 때 가장 어려웠던 점은 무엇입니까?",
     "expectedPoints": [
@@ -600,7 +600,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-dev-lead-hardest",
+    "conceptKey": "integrated-dev-lead-hardest",
     "difficulty": "intermediate",
     "question": "개발팀장으로서 가장 어려웠던 경험은 무엇입니까?",
     "expectedPoints": [
@@ -617,7 +617,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-memorable-award-project",
+    "conceptKey": "integrated-memorable-award-project",
     "difficulty": "intermediate",
     "question": "수상한 프로젝트 중 가장 기억에 남는 프로젝트는 무엇입니까?",
     "expectedPoints": [
@@ -634,7 +634,7 @@
   },
   {
     "topic": "Integrated_Prep",
-    "conceptKey": "ktds40-learn-new-tech-fast",
+    "conceptKey": "integrated-learn-new-tech-fast",
     "difficulty": "intermediate",
     "question": "처음 접하는 기술을 단기간에 학습하고 실제로 적용한 경험이 있습니까?",
     "expectedPoints": [
