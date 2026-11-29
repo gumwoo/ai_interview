@@ -296,5 +296,6 @@ internal fun topicLabel(topic: String): Int = when (topic) {
     "AI_Incident_Analysis" -> R.string.topic_ai_incident_analysis
     "Cost_CloudOps" -> R.string.topic_cost_cloudops
     "Motivation_Collaboration" -> R.string.topic_motivation_collaboration
+    "Integrated_Prep" -> R.string.topic_integrated_prep
     else -> R.string.topic_unknown
 }
