@@ -97,6 +97,7 @@ class InterviewViewModel(
     private var pendingAnswer: AnswerRequest? = null
     private var lastAnswer: AnswerResponse? = null
     private var currentJob: Job? = null
+    private var stopRequested = false
     private var call: IncomingCall = IncomingCall.MANUAL
 
     fun showIncoming(call: IncomingCall) {
@@ -174,7 +175,9 @@ class InterviewViewModel(
         run { listenOnce(append) }
     }
 
+    /** "다 말했어요". 다시 켜지 않고 지금까지 들은 말로 확인으로 넘어간다. */
     fun stopListening() {
+        stopRequested = true
         input.stopListening()
     }
 
@@ -312,24 +315,51 @@ class InterviewViewModel(
         _state.update { it.copy(spokenUpTo = null, error = if (spoken) it.error else InterviewError.TtsFailed) }
     }
 
+    /**
+     * 인식기는 말이 잠깐 멈추면 한 번의 인식을 끝낸다. 답변이 중간에 끊기지 않도록 끝나면 다시 켜서 이어 붙이고,
+     * 말이 멈춘 지 [END_SILENCE_MILLIS](첫 마디 전에는 [START_SILENCE_MILLIS])가 지났거나 "다 말했어요"를 누르면 확인으로 넘어간다.
+     */
     private suspend fun listenOnce(append: Boolean) {
-        val before = if (append) _state.value.transcript.trim() else ""
-        _state.update { it.copy(phase = InterviewPhase.LISTENING, transcript = before, error = keepTtsWarning(it.error)) }
-        val result = input.listen { partial ->
-            _state.update { it.copy(transcript = join(before, partial)) }
-        }
-        _state.update {
-            when (result) {
-                is ListenResult.Recognized ->
-                    it.copy(phase = InterviewPhase.REVIEW, transcript = join(before, result.text), error = null)
-
-                ListenResult.NotUnderstood ->
-                    it.copy(phase = InterviewPhase.REVIEW, transcript = before, error = InterviewError.SpeechNotUnderstood)
-
-                ListenResult.Unavailable ->
-                    it.copy(phase = InterviewPhase.REVIEW, transcript = before, error = InterviewError.SpeechUnavailable)
+        stopRequested = false
+        val startedWith = if (append) _state.value.transcript.trim() else ""
+        var text = startedWith
+        _state.update { it.copy(phase = InterviewPhase.LISTENING, transcript = text, error = keepTtsWarning(it.error)) }
+        val listenStartedAt = elapsedMillis()
+        var lastSpeechAt: Long? = null
+        var result: ListenResult
+        do {
+            val before = text
+            var partialText = ""
+            result = input.listen { partial ->
+                partialText = partial
+                lastSpeechAt = elapsedMillis()
+                _state.update { it.copy(transcript = join(before, partial)) }
             }
+            when (result) {
+                is ListenResult.Recognized -> {
+                    text = join(before, result.text)
+                    lastSpeechAt = elapsedMillis()
+                }
+
+                // 알아듣지 못했다고 끝나도 화면에 보이던 말은 남긴다.
+                ListenResult.NotUnderstood -> if (partialText.isNotBlank()) text = join(before, partialText)
+                ListenResult.Unavailable -> Unit
+            }
+            _state.update { it.copy(transcript = text) }
+        } while (!stopRequested && result != ListenResult.Unavailable && !silentLongEnough(listenStartedAt, lastSpeechAt, result))
+        val error = when {
+            result == ListenResult.Unavailable -> InterviewError.SpeechUnavailable
+            text == startedWith -> InterviewError.SpeechNotUnderstood
+            else -> null
         }
+        _state.update { it.copy(phase = InterviewPhase.REVIEW, transcript = text, error = error) }
+    }
+
+    /** 방금 인식에서 말을 알아들었으면 계속 듣는다. 아무 말이 없던 인식이면 말이 멈춘 시간을 본다. */
+    private fun silentLongEnough(listenStartedAt: Long, lastSpeechAt: Long?, result: ListenResult): Boolean {
+        if (result is ListenResult.Recognized) return false
+        val limit = if (lastSpeechAt == null) START_SILENCE_MILLIS else END_SILENCE_MILLIS
+        return elapsedMillis() - (lastSpeechAt ?: listenStartedAt) >= limit
     }
 
     private fun keepTtsWarning(error: InterviewError?) = error.takeIf { it == InterviewError.TtsFailed }
@@ -375,5 +405,9 @@ class InterviewViewModel(
         const val SOURCE_MANUAL = "MANUAL"
         const val SOURCE_SCHEDULED = "SCHEDULED"
         const val SCHEDULED_SESSION_EXISTS = "SCHEDULED_SESSION_EXISTS"
+
+        // 질문을 듣고 생각할 시간은 길게, 말하다 멈춘 뒤 끝내는 시간은 짧게 둔다. 실기기에서 맞춘다.
+        const val START_SILENCE_MILLIS = 8_000L
+        const val END_SILENCE_MILLIS = 4_000L
     }
 }
