@@ -87,15 +87,16 @@
     "difficulty": "intermediate",
     "question": "FlowTicket의 전체 인프라 아키텍처를 설명해 주세요.",
     "expectedPoints": [
-      "대규모 트래픽이 몰리는 선착순 예매 상황을 검증하려고 만든 개인 프로젝트이고, AWS EKS에서 Next.js 프론트엔드와 Spring Boot API 서버를 운영하며 ALB로 트래픽을 전달한다",
-      "Redis는 대기열 관리, PostgreSQL은 예매 데이터 저장, Kafka는 비동기 이벤트 처리에 썼다",
+      "대규모 트래픽이 몰리는 선착순 예매 상황을 검증하려고 만든 개인 프로젝트이고, AWS EKS에 프론트엔드, 예매 API, 대기열을 각각 Deployment로 구성해 ALB가 요청 경로에 따라 트래픽을 분산한다",
+      "ElastiCache Redis는 대기열 관리와 이벤트 전달에, RDS PostgreSQL은 예매 데이터 저장에 썼고, 결제 이벤트는 Outbox 릴레이에서 Redis Pub/Sub을 거쳐 SSE로 전달한다",
       "인프라는 Terraform으로 관리하고 GitHub Actions와 Argo CD로 CI/CD를 구성했으며, Prometheus·Grafana로 모니터링하고 k6로 부하 테스트를 했다"
     ],
     "commonMistakes": [
-      "회사에서 운영한 서비스처럼 말한다(개인 프로젝트다)"
+      "회사에서 운영한 서비스처럼 말한다(개인 프로젝트다)",
+      "구성에 없는 Kafka를 이벤트 처리에 쓴다고 말한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 9번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -104,7 +105,7 @@
     "question": "사용자의 요청이 들어와 API 서버에 도달하기까지의 과정을 설명해 주세요.",
     "expectedPoints": [
       "사용자가 도메인에 접근하면 DNS로 ALB 주소를 확인하고 HTTPS 요청을 보낸다",
-      "ALB가 요청 경로로 프론트엔드와 API 요청을 구분하고, API 요청은 Kubernetes Ingress 설정으로 구성된 대상 그룹을 통해 API Pod로 전달된다",
+      "ALB가 Ingress 설정으로 요청 경로를 구분해, 대기열 진입과 상태 조회는 대기열 Pod로 바로 보내고 일반 예매 요청은 Next.js Web을 거쳐 API Pod로 보낸다",
       "API 서버는 필요하면 Redis나 PostgreSQL에 접근해 처리하고 결과를 반환한다",
       "ALB 헬스체크와 Kubernetes Readiness Probe로 정상 처리할 수 있는 대상에만 트래픽이 가게 한다"
     ],
@@ -112,7 +113,7 @@
       "헬스체크나 Readiness Probe 없이 모든 Pod에 바로 트래픽이 간다고 설명한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 10번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -120,7 +121,7 @@
     "difficulty": "intermediate",
     "question": "Terraform으로 구체적으로 어떤 자원을 구축했습니까?",
     "expectedPoints": [
-      "AWS EKS 클러스터, EC2 기반 노드 그룹, VPC와 서브넷 등 클라우드 인프라를 코드로 관리했다",
+      "AWS EKS 클러스터, EC2 기반 노드 그룹, VPC와 서브넷, RDS, ElastiCache, ECR 등 클라우드 인프라를 코드로 관리했다",
       "부하 테스트 때 노드 그룹 용량을 바꿔야 해서 콘솔에서 수동으로 바꾸지 않고 Git으로 변경 이력을 관리했다",
       "어떤 인프라 설정이 바뀌었는지 확인할 수 있었고 같은 환경을 재현하기도 쉬워졌다"
     ],
@@ -128,7 +129,7 @@
       "실제로 Terraform으로 관리하지 않은 자원까지 관리했다고 말한다(관리 자원은 실제 코드로 확인해 둔다)"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 12번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -187,7 +188,7 @@
     "question": "AI가 생성한 인프라 코드의 안전성과 정확성을 어떻게 검증했습니까?",
     "expectedPoints": [
       "AI가 제안한 설정이 실제로 지원되는 기능인지 공식 문서와 기술 버전을 기준으로 확인한다",
-      "Terraform은 validate로 문법과 구성의 유효성을 확인하고, plan으로 의도하지 않은 자원 삭제나 변경이 없는지 검토한다",
+      "Terraform은 validate로 구성의 유효성을 확인하고, plan으로 의도하지 않은 자원 삭제나 변경이 없는지 검토한다",
       "적용한 뒤에는 Kubernetes 이벤트와 로그, Prometheus·Grafana 지표를 확인하고 부하 테스트를 한다",
       "문법적으로 올바른 코드라고 운영에서도 안전한 것은 아니므로 실제 동작과 서비스 영향까지 확인해야 한다"
     ],
@@ -195,7 +196,7 @@
       "validate가 통과하면 안전하다고 판단한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 16번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -220,15 +221,15 @@
     "question": "부하 테스트는 어떤 환경에서 진행했습니까?",
     "expectedPoints": [
       "AWS EKS 환경에서 실제 클라우드 인프라를 대상으로 진행했다",
-      "10초 동안 10만 건의 진입 요청을 만들려고 k6 부하 발생기를 3대로 분산 구성했다",
-      "API Pod와 노드 수를 조정하며 시험했고 Prometheus·Grafana로 CPU, 메모리, 스레드, DB 커넥션 지표를 확인했다",
+      "10초 동안 10만 건의 진입 요청을 k6로 발생시켰다",
+      "API Pod와 노드 수를 조정하며 시험했고 Prometheus·Grafana로 CPU, 스레드, DB 커넥션 지표를 확인했다",
       "애플리케이션 처리 성능뿐 아니라 인프라의 자원 사용량과 확장 과정도 함께 검증했다"
     ],
     "commonMistakes": [
-      "로컬 환경이나 부하 발생기 한 대로 시험한 것처럼 말한다"
+      "로컬 환경에서 시험한 것처럼 말한다(AWS EKS의 실제 클라우드 인프라에서 시험했다)"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 43번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -236,16 +237,16 @@
     "difficulty": "intermediate",
     "question": "부하 테스트에서 평균 응답시간, p95, 에러율은 각각 얼마였습니까?",
     "expectedPoints": [
-      "최종 10만 건 진입 테스트의 평균 응답시간, p95, HTTP 에러율을 실제 기록에 있는 수치로 답한다(노션에는 아직 수치가 정리되지 않았다)",
+      "최종 10만 건 진입 시험의 평균 HTTP 응답시간, p95, 에러율을 원본 k6 결과에 있는 수치로 답한다(노션에는 아직 수치가 정리되지 않았다)",
       "평균만이 아니라 전체 요청의 95%가 어느 시간 안에 처리됐는지 보려고 p95를 함께 확인했다",
       "부하 발생기가 목표한 요청을 실제로 발생시켰는지 확인하려고 Dropped Iterations도 검증했다"
     ],
     "commonMistakes": [
       "기록에 없는 수치를 지어내 말한다",
-      "600RPS 테스트 결과와 최종 10만 건 테스트 결과를 혼동한다"
+      "포트폴리오의 대기열 분리 전후 예매 p95(1.6~2.6초에서 184~272ms)를 최종 10만 건 진입 시험의 HTTP 지표처럼 말한다(별도 예매 성능 비교 시험이다)"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 46번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -266,20 +267,36 @@
   },
   {
     "topic": "Integrated_Prep",
+    "conceptKey": "integrated-injected-fault-types",
+    "difficulty": "intermediate",
+    "question": "AI 장애 분석 도구를 시험할 때 어떤 세 가지 장애를 주입했습니까?",
+    "expectedPoints": [
+      "CPU 자원 부족, DB 커넥션 부족, Redis 응답 지연 세 가지 상황을 구성했다",
+      "각각 CPU 사용률 증가, HikariCP 커넥션 대기 증가, Redis 응답시간 증가처럼 서로 다른 지표가 나타나게 했다",
+      "AI가 응답시간이 늘었다는 사실만 보는지가 아니라 여러 지표를 종합해 원인을 구분하는지 확인하려는 목적이었다"
+    ],
+    "commonMistakes": [
+      "확인되지 않은 장애 주입 방법을 지어내 말한다(주입 방법은 실제 구현을 확인해 답한다)"
+    ],
+    "sourceRef": "KT DS 면접 예상 질문 40선 52번",
+    "sourceCommit": "notion:2026-11-30"
+  },
+  {
+    "topic": "Integrated_Prep",
     "conceptKey": "integrated-prometheus-metrics",
     "difficulty": "intermediate",
     "question": "Prometheus에서 어떤 지표들을 수집했습니까?",
     "expectedPoints": [
       "인프라 자원, 애플리케이션, 데이터베이스, Redis 관련 지표를 수집했다",
-      "인프라는 CPU와 메모리, 애플리케이션은 HTTP 응답시간과 Tomcat 스레드 사용량을 확인했다",
-      "DB는 HikariCP의 활성 커넥션과 대기 중인 요청, Redis는 응답 지연을 확인했다",
+      "인프라는 CPU 사용량, 애플리케이션은 Tomcat 스레드 사용량을 확인했다",
+      "DB는 HikariCP 커넥션 대기, Redis는 응답 지연을 확인했고, k6의 응답시간과 내부 지표를 같은 시간 기준으로 비교했다",
       "CPU 사용률이 낮아도 DB 커넥션 부족이나 외부 시스템 지연으로 응답시간이 늘 수 있어 여러 지표를 함께 분석했다"
     ],
     "commonMistakes": [
       "CPU 사용률 하나로 장애 여부를 판단한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 54번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -305,15 +322,13 @@
     "expectedPoints": [
       "장애가 났을 때 원인 후보를 확인하고 관련 지표를 검토하는 초기 조사 시간을 비교했다",
       "기존에는 Grafana와 테스트 결과를 직접 보며 원인을 좁혔고, 도구를 적용한 뒤에는 관련 지표와 원인 후보를 함께 확인할 수 있었다",
-      "AI가 답을 만드는 시간만이 아니라 근거를 확인하는 시간까지 포함했고, 초기 조사 시간 중앙값이 8분에서 3분으로 줄었다(전체 장애 시험 18회, 원인 식별 12건에서 15건)",
-      "개인 프로젝트에서 제한된 장애 유형으로 한 시험이라 실제 운영 환경에서도 같은 성과가 나온다고 단정할 수 없다"
+      "AI가 답을 만드는 시간만이 아니라 근거를 확인하는 시간까지 포함했고, 초기 조사 시간 중앙값이 8분에서 3분으로 줄었다"
     ],
     "commonMistakes": [
-      "AI 응답 시간만 잰 것처럼 말하거나 중앙값을 평균으로 말한다",
-      "운영 환경에서도 같은 효과가 난다고 단정한다"
+      "AI 응답 시간만 잰 것처럼 말하거나 중앙값을 평균으로 말한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 60번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -338,16 +353,17 @@
     "difficulty": "intermediate",
     "question": "ESS 데이터 조회 속도를 3.26초에서 223ms로 개선한 과정을 설명해 주세요.",
     "expectedPoints": [
-      "시험 중 수집되는 대량 데이터를 조회하고 분석하는 과정에서 응답 지연이 생겼다",
-      "데이터 조회 과정과 애플리케이션의 처리 구조를 분석해 병목을 찾았다",
-      "불필요한 데이터 처리와 조회 비용을 줄이도록 구조를 개선해 응답시간을 3.26초에서 223ms로 줄였다",
+      "시험 중 수집되는 대량 데이터를 조회·분석하는데, 기존에는 일주일치 데이터를 초 단위로 조회해 약 593만 건을 한 번에 처리했다",
+      "고객의 사용 목적을 확인하고 전체 구간은 분 단위로, 필요한 15분 구간만 초 단위로 조회하도록 바꿨다",
+      "조회량을 약 9.9만 건으로 줄이고 응답시간을 3.26초에서 223ms로 단축했다",
       "서버 자원을 늘리기보다 병목이 생기는 구간을 정확히 파악하는 것이 먼저라는 점을 배웠다"
     ],
     "commonMistakes": [
-      "개선 대상과 방법을 구체적으로 말하지 못하거나 다른 성능 개선 사례와 섞어 말한다(노션에 실제 기록 확인 필요로 표시돼 있다)"
+      "초 단위 원본 데이터를 없앤 것처럼 말한다(필요한 15분 구간은 초 단위로 본다)",
+      "배치 조회 같은 다른 성능 개선 사례와 섞어 말한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 67번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -408,13 +424,13 @@
     "expectedPoints": [
       "가상머신은 하이퍼바이저로 물리 서버의 자원을 가상화하고 각각 독립적인 운영체제를 실행한다",
       "컨테이너는 호스트 운영체제의 커널을 공유하면서 프로세스와 자원을 격리한다",
-      "가상머신은 운영체제 단위로 격리돼 격리 수준이 높고, 컨테이너는 가볍고 빨리 실행돼 서비스 배포와 확장에 유리하다"
+      "가상머신은 운영체제 단위로 격리돼 일반적으로 격리 수준이 높고, 컨테이너는 가볍고 빨리 실행돼 서비스 배포와 확장에 유리하다"
     ],
     "commonMistakes": [
       "컨테이너마다 Guest OS가 따로 있다고 말한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 76번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -424,13 +440,13 @@
     "expectedPoints": [
       "하나의 물리 서버에서 여러 가상머신을 실행하도록 CPU, 메모리, 스토리지 같은 하드웨어 자원을 가상화하고 관리하는 소프트웨어 계층이다",
       "물리 하드웨어 위에서 직접 실행되는 Type 1과 기존 운영체제 위에서 실행되는 Type 2로 나뉜다",
-      "데이터센터나 클라우드에서는 성능과 안정성 때문에 Type 1이 많이 쓰인다"
+      "데이터센터나 클라우드 환경에서는 일반적으로 Type 1이 많이 쓰인다"
     ],
     "commonMistakes": [
       "Type 1과 Type 2를 반대로 설명한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 77번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -522,13 +538,13 @@
     "expectedPoints": [
       "L4는 전송 계층에서 IP 주소와 포트 정보로 트래픽을 분산한다",
       "L7은 애플리케이션 계층에서 HTTP 요청의 URL 경로, 헤더, 호스트 정보로 트래픽을 분산한다",
-      "AWS에서는 NLB가 L4, ALB가 L7이며, FlowTicket은 프론트엔드와 API 요청을 경로로 구분해야 해서 ALB를 썼다"
+      "AWS에서는 NLB가 L4, ALB가 L7이며, FlowTicket은 대기열 요청과 일반 예매 요청을 경로로 구분해야 해서 ALB를 썼다"
     ],
     "commonMistakes": [
       "NLB와 ALB를 반대로 말한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 83번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -589,14 +605,14 @@
     "expectedPoints": [
       "가장 어려웠던 점은 ESS라는 도메인에 대한 이해가 부족했던 것이다",
       "전압, 전류, 충·방전 효율 같은 전기 용어와 평가 기준이 많아 고객의 요구사항을 정확히 이해하기 어려웠다",
-      "시험 절차와 평가 기준을 따로 공부하고, 이해하지 못한 내용은 데이터 출처와 계산 방식을 정리해 고객에게 구체적으로 질문했다",
-      "이후 고객이 원하는 결과를 더 정확히 파악했고 요구사항을 반영하는 과정의 불필요한 수정도 줄였다"
+      "시험 기준서와 장비 통신 명세서를 공부하고, 이해하지 못한 내용은 고객과 장비 업체에 확인했다",
+      "이후 고객이 원하는 결과를 더 정확히 파악하고 개발 방향을 협의할 수 있었다"
     ],
     "commonMistakes": [
       "어려움을 고객과의 갈등이나 성격 문제로 설명한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 94번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -623,14 +639,14 @@
     "expectedPoints": [
       "2023 오픈소스 SW 아이디어 해커톤에서 최우수상을 받은 배달비 공유 애플리케이션이다",
       "제한된 시간 안에 공동 주문 모집, 참여 인원 관리, 지도, 실시간 채팅 기능을 구현해야 했다",
-      "백엔드를 맡아 꼭 필요한 핵심 기능부터 구현했고, 아이디어 발표에 그치지 않고 실제로 동작하는 서비스로 완성했다",
+      "백엔드를 맡아 아이디어 발표에 그치지 않고 실제로 동작하는 서비스로 완성하는 데 기여했다",
       "제한된 시간과 자원 안에서 우선순위를 정하고 팀원들과 협업해 결과를 만드는 것이 중요하다는 점을 배웠다"
     ],
     "commonMistakes": [
       "팀 수상을 혼자 만든 성과처럼 말한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 109번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   },
   {
     "topic": "Integrated_Prep",
@@ -638,15 +654,15 @@
     "difficulty": "intermediate",
     "question": "처음 접하는 기술을 단기간에 학습하고 실제로 적용한 경험이 있습니까?",
     "expectedPoints": [
-      "ESS 실시간 모니터링의 전송 지연을 해결하려고 처음 써 보는 JFR을 학습해 적용했다",
+      "ESS 실시간 모니터링의 전송 지연을 해결하려고 JFR을 학습해 적용했다",
       "일반 로그와 서버 지표만으로는 JVM 내부에서 생기는 문제를 파악하기 어려웠다",
-      "JFR 공식 문서와 이벤트의 의미를 공부하고 테스트 환경에서 기록을 수집하며 분석 방법을 익혔고, Java Monitor Enter 이벤트로 스레드 경합을 발견해 데이터 수신과 전송 구조를 개선했다",
+      "JFR의 이벤트를 학습하고 실제 테스트 환경에서 기록을 수집하며 분석 방법을 익혔고, Java Monitor Enter 이벤트로 스레드 경합을 발견해 데이터 수신과 전송 구조를 개선했다",
       "모든 기능을 처음부터 배우기보다 해결할 문제를 명확히 하고 필요한 기능부터 학습해 적용하는 편이다"
     ],
     "commonMistakes": [
       "어떻게 학습했는지는 빼고 결과만 말한다"
     ],
     "sourceRef": "KT DS 면접 예상 질문 40선 110번",
-    "sourceCommit": "notion:2026-11-29"
+    "sourceCommit": "notion:2026-11-30"
   }
 ]
